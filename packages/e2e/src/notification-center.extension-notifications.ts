@@ -21,7 +21,7 @@ export const test: Test = async ({ Command, expect, Extension, Locator }) => {
 
   const notificationCenter = Locator('.NotificationCenter')
   const items = notificationCenter.locator('.NotificationCenterItem')
-  const firstItem = items.first()
+  const firstItem = items.nth(0)
   const firstExtension = firstItem.locator('.NotificationCenterExtension')
   const firstMessage = firstItem.locator('.NotificationCenterMessage')
   const emptyMessage = notificationCenter.locator('.NotificationCenterEmpty')
@@ -40,7 +40,7 @@ export const test: Test = async ({ Command, expect, Extension, Locator }) => {
   await expect(bell).toHaveAttribute('aria-label', '2 Notifications')
 
   // eslint-disable-next-line e2e/no-direct-click -- verifies the rendered dismiss button invokes the notification action
-  await items.first().locator('[aria-label="Dismiss Notification"]').click()
+  await firstItem.locator('[aria-label="Dismiss Notification"]').click()
   await expect(items).toHaveCount(1)
   await expect(firstMessage).toHaveText('Tests passed')
 
@@ -54,7 +54,7 @@ export const test: Test = async ({ Command, expect, Extension, Locator }) => {
   await expect(firstItem).toHaveClass('NotificationCenterItem-error')
 
   // eslint-disable-next-line e2e/no-direct-click -- verifies the rendered hide button invokes the notification action
-  await items.first().locator(`[aria-label="Hide notifications from ${extensionId}"]`).click()
+  await firstItem.locator(`[aria-label="Hide notifications from ${extensionId}"]`).click()
   await expect(emptyMessage).toHaveText('No new notifications')
   await expect(bell).toHaveAttribute('aria-label', 'No Notifications')
 
