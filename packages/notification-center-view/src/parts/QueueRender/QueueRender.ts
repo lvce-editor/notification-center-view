@@ -1,7 +1,7 @@
+import { RendererProcess } from '@lvce-editor/rpc-registry'
 import type { NotificationCenterState } from '../NotificationCenterState/NotificationCenterState.ts'
 import type { RenderCommand } from '../RenderCommand/RenderCommand.ts'
 import * as States from '../NotificationCenterStates/NotificationCenterStates.ts'
-import * as RendererProcess from '../RendererProcess/RendererProcess.ts'
 
 export const queueRender = (
   uid: number,
