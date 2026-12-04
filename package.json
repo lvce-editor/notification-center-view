@@ -29,7 +29,9 @@
     "printWidth": 150
   },
   "devDependencies": {
-    "@lvce-editor/eslint-config": "^19.0.1",
+    "@lvce-editor/eslint-config": "^19.1.0",
+    "@lvce-editor/test-with-playwright": "22.23.0",
+    "@playwright/test": "1.62.1",
     "eslint": "10.9.1",
     "prettier": "^3.9.6",
     "typescript": "^6.0.3"
