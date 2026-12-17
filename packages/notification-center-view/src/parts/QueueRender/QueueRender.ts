@@ -31,7 +31,8 @@ const queueDirect = async (
     const transactionId = await RendererProcess.invoke('Viewlet.queueCommands', uid, [...processCommands, ['Viewlet.setUid', uid, uid]])
     return [...workerCommands, ['Viewlet.commitPending', uid, transactionId]]
   } catch (error) {
-    const current = States.get(uid)
+    // The view can be disposed while the render is queued, so the registry may no longer have its state.
+    const current = States.get(uid) as ReturnType<typeof States.get> | undefined
     if (current?.oldState === renderedState) {
       States.set(uid, oldState, current.newState, current.scheduledState)
     }
