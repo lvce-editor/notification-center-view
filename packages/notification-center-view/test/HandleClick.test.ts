@@ -20,8 +20,8 @@ test('dismisses a notification', async () => {
 
   const result = await handleClick(state, 'dismiss:1')
 
-  expect(result.notifications).toEqual([])
-  expect(invocations).toEqual([[1]])
+  expect(result.notifications).toStrictEqual([])
+  expect(invocations).toStrictEqual([[1]])
 })
 
 test('clears all notifications', async () => {
@@ -35,7 +35,7 @@ test('clears all notifications', async () => {
 
   const result = await handleClick(state, 'clear')
 
-  expect(result.notifications).toEqual([])
+  expect(result.notifications).toStrictEqual([])
   expect(invoked).toBe(true)
 })
 
@@ -56,6 +56,6 @@ test('hides all notifications from an extension', async () => {
 
   const result = await handleClick(state, 'hide:sample.extension')
 
-  expect(result.notifications).toEqual([{ extensionId: 'other.extension', id: 2, message: 'Second', type: 'warning' }])
-  expect(invocations).toEqual(['sample.extension'])
+  expect(result.notifications).toStrictEqual([{ extensionId: 'other.extension', id: 2, message: 'Second', type: 'warning' }])
+  expect(invocations).toStrictEqual(['sample.extension'])
 })

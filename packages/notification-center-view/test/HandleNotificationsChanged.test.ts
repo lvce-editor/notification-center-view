@@ -7,5 +7,5 @@ test('replaces notifications in the current view state', () => {
 
   const result = handleNotificationsChanged(state, notifications)
 
-  expect(result).toEqual({ notifications, uid: 1 })
+  expect(result).toStrictEqual({ notifications, uid: 1 })
 })
