@@ -26,7 +26,7 @@ test('renders an update for every open notification center instance', async () =
 
   await handleNotificationsChangedAll(notifications)
 
-  expect(NotificationCenterStates.get(1).newState.notifications).toEqual(notifications)
-  expect(NotificationCenterStates.get(2).newState.notifications).toEqual(notifications)
-  expect(invocations).toEqual([[1], [2]])
+  expect(NotificationCenterStates.get(1).newState.notifications).toStrictEqual(notifications)
+  expect(NotificationCenterStates.get(2).newState.notifications).toStrictEqual(notifications)
+  expect(invocations).toStrictEqual([[1], [2]])
 })

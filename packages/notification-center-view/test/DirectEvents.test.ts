@@ -39,7 +39,7 @@ test('dispatches a real input command directly and requests a frame without forw
   await directState.commands['Viewlet.executeViewletCommand'](1, 'handleClick', 'clear')
   expect(extensionInvoke).toHaveBeenCalledWith('Extensions.clearNotifications')
   expect(States.get(1).newState).toMatchObject({ notifications: [] })
-  expect(workerInvoke.mock.calls).toEqual([['Viewlet.requestRender', 1]])
+  expect(workerInvoke.mock.calls).toStrictEqual([['Viewlet.requestRender', 1]])
 })
 
 test('serializes mutations, recovers from command failure and ignores disposed work', async () => {
@@ -84,7 +84,7 @@ test('queues DOM patches, retains focus state locally and preserves updates duri
   const newer = { ...rendered }
   States.set(1, rendered, newer)
   resolve(21)
-  expect(await pending).toEqual([
+  expect(await pending).toStrictEqual([
     ['Viewlet.setFocusContext', 1, 99],
     ['Viewlet.commitPending', 1, 21],
   ])
@@ -93,7 +93,7 @@ test('queues DOM patches, retains focus state locally and preserves updates duri
     ['Viewlet.setUid', 1, 1],
   ])
   expect(States.get(1).newState).toBe(newer)
-  expect(queueRender(1, [], rendered, newer)).toEqual([])
+  expect(queueRender(1, [], rendered, newer)).toStrictEqual([])
 })
 
 test('retries from the previous baseline after a queue failure without reviving a disposed view', async () => {
@@ -121,7 +121,7 @@ test('accepts reentrant notification callbacks while an input command awaits ext
     await handleNotificationsChangedAll([{ extensionId: 'other', id: 42, message: 'new', type: 'info' }])
   })
   await directState.commands['Viewlet.executeViewletCommand'](1, 'handleClick', 'clear')
-  expect(States.get(1).newState.notifications).toEqual([expect.objectContaining({ id: 42 })])
+  expect(States.get(1).newState.notifications).toStrictEqual([expect.objectContaining({ id: 42 })])
 })
 
 test('render captures changes that arrive after diff and returns an ordered commit marker', async () => {
@@ -130,9 +130,9 @@ test('render captures changes that arrive after diff and returns an ordered comm
   const previousDiff = diff2(1)
   const { newState, oldState } = States.get(1)
   States.set(1, oldState, { ...newState, notifications: [{ extensionId: 'example', id: 2, message: 'ready', type: 'info' }] })
-  expect(await render2(1, previousDiff)).toEqual([['Viewlet.commitPending', 1, 17]])
+  expect(await render2(1, previousDiff)).toStrictEqual([['Viewlet.commitPending', 1, 17]])
   expect(processInvoke).toHaveBeenCalledWith('Viewlet.queueCommands', 1, [expect.arrayContaining(['Viewlet.setDom2', 1]), ['Viewlet.setUid', 1, 1]])
-  expect(await render2(1, [])).toEqual([])
+  expect(await render2(1, [])).toStrictEqual([])
 })
 
 test('secondary ports preserve the renderer-process connection used for patch commits', async () => {
