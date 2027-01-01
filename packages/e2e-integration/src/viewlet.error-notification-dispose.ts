@@ -12,6 +12,7 @@ export const test: Test = async ({ Command, expect, Locator }) => {
 
   await expect(Locator('.Notification')).toHaveCount(1)
   await expect(Locator('.NotificationMessage')).toHaveText('Unrelated error')
+  // eslint-disable-next-line @typescript-eslint/no-deprecated -- Locator.click is the real user click this test verifies
   await Locator('.NotificationCloseButton').click()
   await Command.execute('Notification.dispose', id)
   await expect(Locator('.Notification')).toHaveCount(0)

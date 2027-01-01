@@ -11,6 +11,7 @@ export const test: Test = async ({ Command, expect, Locator }) => {
   await expect(text).toHaveText(message)
   await expect(text).toHaveCSS('overflow-wrap', 'anywhere')
   await expect(text).toHaveCSS('overflow-y', 'auto')
+  // eslint-disable-next-line @typescript-eslint/no-deprecated -- Locator.click is the real user click this test verifies
   await Locator('.NotificationCloseButton').click()
   await expect(notification).toHaveCount(0)
 }
