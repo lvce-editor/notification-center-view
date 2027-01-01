@@ -5,7 +5,7 @@ export const name = 'notification-center.extension-notifications'
 export const test: Test = async ({ Command, expect, Extension, Locator }) => {
   const extensionId = 'sample.notification-center-e2e'
   const extensionUri = import.meta.resolve('../fixtures/sample.notification-center')
-  await Extension.addWebExtension(extensionUri)
+  await using _extension = await Extension.addWebExtension(extensionUri)
   await Extension.activateByEvent('onCommand:notificationCenter.showTestNotification', '', 2)
 
   const showNotification = async (type: 'error' | 'info' | 'warning', message: string): Promise<void> => {
@@ -16,7 +16,7 @@ export const test: Test = async ({ Command, expect, Extension, Locator }) => {
 
   const bell = Locator('.StatusBarItem[name="Notifications"]')
   await expect(bell).toHaveAttribute('aria-label', '1 Notification')
-  // eslint-disable-next-line e2e/no-direct-click -- verifies the rendered status bar control opens the notification center
+  // eslint-disable-next-line e2e/no-direct-click, @typescript-eslint/no-deprecated -- verifies the rendered status bar control opens the notification center
   await bell.click()
 
   const notificationCenter = Locator('.NotificationCenter')
@@ -39,12 +39,12 @@ export const test: Test = async ({ Command, expect, Extension, Locator }) => {
   await expect(secondMessage).toHaveText('Tests passed')
   await expect(bell).toHaveAttribute('aria-label', '2 Notifications')
 
-  // eslint-disable-next-line e2e/no-direct-click -- verifies the rendered dismiss button invokes the notification action
+  // eslint-disable-next-line e2e/no-direct-click, @typescript-eslint/no-deprecated -- verifies the rendered dismiss button invokes the notification action
   await firstItem.locator('[aria-label="Dismiss Notification"]').click()
   await expect(items).toHaveCount(1)
   await expect(firstMessage).toHaveText('Tests passed')
 
-  // eslint-disable-next-line e2e/no-direct-click -- verifies the rendered clear button invokes the notification action
+  // eslint-disable-next-line e2e/no-direct-click, @typescript-eslint/no-deprecated -- verifies the rendered clear button invokes the notification action
   await notificationCenter.locator('[aria-label="Clear All Notifications"]').click()
   await expect(emptyMessage).toHaveText('No new notifications')
   await expect(bell).toHaveAttribute('aria-label', 'No Notifications')
@@ -53,7 +53,7 @@ export const test: Test = async ({ Command, expect, Extension, Locator }) => {
   await expect(items).toHaveCount(1)
   await expect(firstItem).toHaveClass('NotificationCenterItem-error')
 
-  // eslint-disable-next-line e2e/no-direct-click -- verifies the rendered hide button invokes the notification action
+  // eslint-disable-next-line e2e/no-direct-click, @typescript-eslint/no-deprecated -- verifies the rendered hide button invokes the notification action
   await firstItem.locator(`[aria-label="Hide notifications from ${extensionId}"]`).click()
   await expect(emptyMessage).toHaveText('No new notifications')
   await expect(bell).toHaveAttribute('aria-label', 'No Notifications')

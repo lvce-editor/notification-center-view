@@ -7,7 +7,7 @@ export const test: Test = async ({ Command, expect, Locator }) => {
   await expect(bell).toBeVisible()
   await expect(bell).toHaveAttribute('aria-label', 'No Notifications')
 
-  // eslint-disable-next-line e2e/no-direct-click -- verifies the rendered status bar control opens the notification center
+  // eslint-disable-next-line e2e/no-direct-click, @typescript-eslint/no-deprecated -- verifies the rendered status bar control opens the notification center
   await bell.click()
 
   const notificationCenter = Locator('.NotificationCenter')

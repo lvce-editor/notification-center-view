@@ -7,6 +7,7 @@ export const test: Test = async ({ Command, expect, Locator }) => {
   const notification = Locator('.Notification')
   const option = notification.locator('.NotificationOption')
   await expect(option).toHaveText('Create Empty Commit')
+  // eslint-disable-next-line @typescript-eslint/no-deprecated -- Locator.click is the real user click this test verifies
   await option.click()
   if ((await choice) !== 0) {
     throw new Error('The notification did not return the selected option')
@@ -15,6 +16,7 @@ export const test: Test = async ({ Command, expect, Locator }) => {
 
   const dismissed = Command.execute('Notification.showWithOptions', 'info', 'There are no changes to commit', ['Create Empty Commit'])
   await expect(option).toBeVisible()
+  // eslint-disable-next-line @typescript-eslint/no-deprecated -- Locator.click is the real user click this test verifies
   await notification.locator('[aria-label="Close"]').click()
   const dismissedChoice = await dismissed
   if (dismissedChoice !== undefined && dismissedChoice !== null) {

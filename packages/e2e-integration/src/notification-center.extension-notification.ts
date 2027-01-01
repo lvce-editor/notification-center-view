@@ -12,6 +12,7 @@ export const test: Test = async ({ Command, expect, Locator, ...api }) => {
   const bell = Locator('.StatusBarItem[name="Notifications"]')
   await expect(bell).toBeVisible()
   await expect(bell).toHaveAttribute('aria-label', '1 Notification')
+  // eslint-disable-next-line @typescript-eslint/no-deprecated -- Locator.click is the real user click this test verifies
   await bell.click()
   await wait(2000)
 
@@ -24,6 +25,7 @@ export const test: Test = async ({ Command, expect, Locator, ...api }) => {
   await wait(500)
   await expect(notificationCenter).toContainText('Tests passed')
 
+  // eslint-disable-next-line @typescript-eslint/no-deprecated -- Locator.click is the real user click this test verifies
   await notificationCenter.locator(`button[name="hide:${extensionId}"]`).nth(0).click()
   await wait(500)
   await expect(notificationCenter).toContainText('No new notifications')
